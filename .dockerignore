@@ -1,0 +1,8 @@
+.git
+.github
+.claude
+.next
+.env*
+data
+node_modules
+*.md

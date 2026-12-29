@@ -41,3 +41,11 @@ Cíl fáze je ověřit, že aplikace běží, komunikuje s vlastním API a umí 
 ### 5. Ověření
 
 `npm test` spustí sestavenou aplikaci nad dočasnou databází a přes HTTP ověří hlavní stránku, stav API, vytvoření, načtení, úpravu a smazání zastávky, odmítnutí neplatných dat a to, že data přežijí restart.
+
+### 6. Docker a kontrola na GitHubu
+
+- Soutěž přijímá aplikaci jako Docker image. Stránky, API i databáze běží v jednom kontejneru, takže není potřeba spojovat víc služeb.
+- Image se sestavuje ve dvou krocích, aby v něm nezůstaly vývojové nástroje. Aplikace v něm neběží s právy správce.
+- GitHub při každém nahrání spustí testy a image skutečně spustí. Ověří stránku, API i to, že data přežijí výměnu kontejneru.
+
+**Nevýhoda:** SQLite je soubor uvnitř kontejneru. Bez trvalého úložiště připojeného do `/app/data` se data při novém nasazení ztratí.

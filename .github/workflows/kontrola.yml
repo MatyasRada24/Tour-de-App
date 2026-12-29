@@ -1,0 +1,47 @@
+name: Kontrola
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  testy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck
+      - run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v7
+      - name: Sestavit image
+        run: docker build -t aplikace .
+      - name: Spustit a ověřit stránku, API a databázi
+        run: |
+          docker run -d --name aplikace -p 3000:3000 -v data:/app/data aplikace
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors "$URL/" | grep -F "Think different Academy" > /dev/null
+          curl -fsS "$URL/api/health"
+          curl -fsS -X POST "$URL/api/stops" -H "Content-Type: application/json" -d '{"name":"Kontrola"}'
+      - name: Ověřit, že data přežijí nový kontejner
+        run: |
+          docker rm -f aplikace
+          docker run -d --name aplikace -p 3000:3000 -v data:/app/data aplikace
+          curl -fsS --retry 30 --retry-delay 1 --retry-all-errors "$URL/api/stops" | grep -F "Kontrola"
+      - name: Výpis aplikace
+        if: always()
+        run: docker logs aplikace; docker image ls aplikace
