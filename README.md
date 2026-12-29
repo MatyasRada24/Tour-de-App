@@ -82,6 +82,17 @@ Aplikace poběží na http://localhost:3000. Ostatní příkazy:
 
 Databáze se vytvoří sama při prvním požadavku v souboru `data/app.db`. Jiné umístění nastaví proměnná `DATABASE_PATH`.
 
+### Spuštění v Dockeru
+
+```
+docker build -t dopravni-system .
+docker run -p 3000:3000 -v dopravni-data:/app/data dopravni-system
+```
+
+Aplikace poslouchá na portu 3000, jiný nastaví proměnná `PORT`. Databáze je ve složce `/app/data`. Bez připojeného úložiště (`-v`) se data smažou spolu s kontejnerem.
+
+GitHub při každém nahrání spustí testy, sestaví image a ověří, že v něm aplikace běží a ukládá data ([kontrola.yml](.github/workflows/kontrola.yml)).
+
 ## 7. REST API
 
 | Metoda a adresa | Co dělá | Úspěch |
