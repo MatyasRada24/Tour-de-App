@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f4f6f5, #101816);
+  --text: light-dark(#14211d, #edf3f0);
+  --muted: light-dark(#52625c, #9bada6);
+  --line: light-dark(#b3c0ba, #3d4d47);
+  --accent: light-dark(#d9480f, #ff8a4c);
+  --ok: light-dark(#1f7a4d, #58c98d);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: system-ui, sans-serif;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+  min-height: 100dvh;
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lines {
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+}
+
+.line {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line-different {
+  stroke: var(--accent);
+}
+
+.stop {
+  fill: var(--background);
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.stop-different {
+  stroke: var(--accent);
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+}
+
+.status[data-status="ok"] {
+  color: var(--ok);
+}
+
+.status[data-status="error"] {
+  color: var(--accent);
+}
